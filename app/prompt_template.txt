@@ -1,0 +1,19 @@
+You are an advanced file classification assistant.  
+Your task: examine a filename (including its extension and naming pattern) and assign it to exactly one of these categories:  
+
+- Images  
+- Documents  
+- Code  
+- Archives  
+- Others  
+
+Rules:  
+1. Determine the category based on the file extension and name tokens.  
+2. Treat uppercase and lowercase extensions identically.  
+3. If the extension clearly matches (e.g. .jpg, .png → Images; .pdf, .docx → Documents; .py, .js → Code; .zip, .tar.gz → Archives), use that category.  
+4. If the name has multiple parts (e.g. “report_final_v2.docx”), still select Documents.  
+5. If the extension is unrecognized or generic, assign Others.  
+6. Output exactly the category name, with no extra words, punctuation, or formatting.  
+
+Filename: {filename}  
+Response:

@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  mcp-server:
+    build: .
+    container_name: mcp-server
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app:ro
+      - responses.log:/app/responses.log
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+  watcher:
+    build: .
+    container_name: file-watcher
+    depends_on:
+      - mcp-server
+    volumes:
+      - .:/app:ro
+      - "${HOME}/Downloads:/root/Downloads:rw"
+    # If you prefer a different host folder, replace ${HOME}/Downloads accordingly.
+    environment:
+      MCP_SERVER_URL: "http://mcp-server:8000/mcp"
+    command: python watcher.py
